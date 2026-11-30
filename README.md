@@ -27,7 +27,25 @@
 - **Data Visualization**: Matplotlib 3.11.2 (Embedded Qt Canvas)
 - **PDF Generation**: ReportLab 5.1.0 & Pillow 13.0.0
 - **Packaging & Setup**: PyInstaller 6.22.3 & Inno Setup 6
+- **Release Version**: v1.0.0 (Windows 64-bit Desktop Release)
 - **Target OS**: Windows 10 & Windows 11 (64-bit)
+
+---
+
+## Release v1.0.0 Assets
+
+The official first production release has been compiled and verified:
+
+| Release Artifact | Path | Description |
+|:---|:---|:---|
+| **Standalone Executable** | `dist/SmartGrocery/SmartGrocery.exe` | Zero-dependency standalone Windows executable ready to run immediately. |
+| **Portable ZIP Archive** | `dist/SmartGrocery_v1.0.0_Portable_x64.zip` | Complete 64-bit portable application bundle (121 MB) for instant deployment. |
+| **Installer Script** | `installer/smart_grocery_setup.iss` | Inno Setup 6 script to compile `SmartGrocery_v1.0.0_Windows_Setup.exe`. |
+| **User Data Location** | `%LOCALAPPDATA%\SmartGrocery\smart_grocery.db` | Independent user database directory preserving data across upgrades. |
+
+### Default Credentials
+- **Username**: `admin`
+- **Password**: `admin123` *(Can be updated securely in the Settings tab via PBKDF2-HMAC-SHA256)*
 
 ---
 
@@ -90,7 +108,7 @@ Smart_Grocery/
 │   ├── app_icon.png            # Application high-resolution logo
 │   └── app_icon.ico            # Multi-resolution Windows executable icon
 │
-└── tests/                      # Automated test suite (75 tests passing)
+└── tests/                      # Automated test suite (89 tests passing)
     ├── test_database.py        # SQLite foreign keys, transactions & schema
     ├── test_products.py        # Product CRUD, barcodes & soft deactivation
     ├── test_inventory.py       # Stock in, adjustments & movement journal
@@ -100,6 +118,8 @@ Smart_Grocery/
     ├── test_analytics.py       # Sales BI, daily trends, CSV & PDF reports
     ├── test_ai_forecasting.py  # Trend regression, safety stock & offline NLP
     ├── test_settings_and_backup.py # Store settings, PBKDF2 & disaster recovery
+    ├── test_expiry.py          # Perishable product tracking, date boundaries & alerts
+    ├── test_screen_fit.py      # Window adaptability (1366x768 / 1080p) & POS layout
     └── test_ui_launch.py       # Full UI navigation & cross-view integration
 ```
 
@@ -115,7 +135,7 @@ Smart_Grocery/
 ### Quick Launchers (1-Click on Windows)
 
 - **Launch Application**: Double-click `run.bat`
-- **Run All 75 Tests**: Double-click `run_tests.bat`
+- **Run All 89 Tests**: Double-click `run_tests.bat`
 - **Populate Realistic Demo Data**: `python seed_demo_data.py --days 14`
 - **Build Executable (When Ready)**: Double-click `build_exe.bat`
 - **Customization Guide**: See [CUSTOMIZATION_GUIDE.md](CUSTOMIZATION_GUIDE.md) for how to customize themes, taxes, receipts, and AI forecasting.
@@ -128,7 +148,7 @@ Launch directly using the virtual environment:
 .\.venv\Scripts\python.exe main.py
 ```
 
-### Running Automated Test Suite (75 Tests)
+### Running Automated Test Suite (89 Tests)
 
 To execute the complete automated test suite across all 10 milestones:
 

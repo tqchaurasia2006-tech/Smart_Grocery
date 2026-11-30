@@ -27,7 +27,10 @@ def create_application() -> tuple[QApplication, MainWindow]:
     app.setOrganizationName("Smart Grocery Systems")
 
     # Set window and taskbar icon
-    icon_path = Path(__file__).resolve().parent / "assets" / "app_icon.png"
+    base_dir = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    icon_path = base_dir / "assets" / "app_icon.png"
+    if not icon_path.exists():
+        icon_path = Path(__file__).resolve().parent / "assets" / "app_icon.png"
     if icon_path.exists():
         app.setWindowIcon(QIcon(str(icon_path)))
 

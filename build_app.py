@@ -5,6 +5,7 @@ executable using PyInstaller, and prepares the Inno Setup Windows installer.
 """
 
 from pathlib import Path
+import os
 import shutil
 import subprocess
 import sys
@@ -17,6 +18,7 @@ def run_test_suite() -> bool:
     print("STEP 1: Executing Full Automated Test Suite Verification")
     print("=" * 70)
 
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     loader = unittest.TestLoader()
     suite = loader.discover(start_dir="tests", pattern="test_*.py")
     runner = unittest.TextTestRunner(verbosity=1)
